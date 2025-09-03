@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Simple Website</title>
+  <meta name="description" content="A clean, mobile‑friendly one‑page website template." />
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --card:#111827;        /* gray-900 */
+      --text:#e5e7eb;        /* gray-200 */
+      --muted:#94a3b8;       /* slate-400 */
+      --brand:#22d3ee;       /* cyan-400 */
+      --accent:#a78bfa;      /* violet-400 */
+      --ring:rgba(34,211,238,.35);
+      --radius:18px;
+      --shadow:0 10px 25px rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#0b1220);color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,92%);margin:auto}
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.7);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav .row{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));box-shadow:0 6px 18px var(--ring)}
+    .menu{display:flex;gap:18px}
+    .menu a{opacity:.9;padding:6px 10px;border-radius:8px}
+    .menu a:hover{background:rgba(255,255,255,.06)}
+    .cta{padding:9px 14px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#0b1220;font-weight:700;border:0;cursor:pointer;box-shadow:0 8px 22px var(--ring)}
+    /* HERO */
+    .hero{padding:90px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+    .title{font-size:clamp(30px,6vw,54px);line-height:1.05;margin:10px 0}
+    .lead{color:var(--muted);font-size:clamp(16px,2.6vw,19px)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--muted);}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero .card{padding:18px}
+    .hero-illus{aspect-ratio:1/1;border-radius:var(--radius);background:radial-gradient(120px 120px at 25% 25%,var(--brand),transparent),radial-gradient(180px 180px at 85% 45%,var(--accent),transparent),radial-gradient(120px 120px at 60% 85%,#22c55e55,transparent),linear-gradient(135deg,#0b1220,rgba(255,255,255,.04));border:1px dashed rgba(255,255,255,.12)}
+    .btns{display:flex;gap:12px;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--text)}
+    .btn.primary{border:0;background:linear-gradient(135deg,var(--brand),var(--accent));color:#0b1220;font-weight:700}
+    /* SECTIONS */
+    section{padding:70px 0}
+    .section-title{font-size:28px;margin:0 0 6px}
+    .section-sub{color:var(--muted);margin:0 0 26px}
+    /* FEATURES */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{padding:18px}
+    .feature h3{margin:8px 0 6px}
+    .feature p{color:var(--muted);margin:0}
+    .icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#0b1220;font-weight:800}
+    /* GALLERY */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery .card{aspect-ratio:4/3;background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(167,139,250,.2));display:grid;place-items:center;color:var(--muted);font-weight:600}
+    /* CONTACT */
+    form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+    input:focus, textarea:focus{outline:2px solid var(--ring)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    /* FOOTER */
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.08)}
+    footer .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .tiny{font-size:13px}
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:600px){
+      .menu{display:none}
+      .features,.gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="nav">
+    <div class="container row">
+      <div class="brand"><span class="logo"></span> <span>MySite</span></div>
+      <div class="menu">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="cta" href="#contact">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero container">
+    <div>
+      <span class="pill">🚀 Simple • Fast • Free</span>
+      <h1 class="title">Build a clean website in minutes.</h1>
+      <p class="lead">This single‑file template is responsive, modern, and easy to customize. Edit text, replace images, and publish anywhere for free.</p>
+      <div class="btns">
+        <a class="btn primary" href="#features">See Features →</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="card hero-illus"></div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <p class="section-sub">Replace this with your own intro—who you are, what you do, and how you help.</p>
+      <div class="card" style="padding:18px">
+        <p style="margin:0;color:var(--muted)">Hi! I'm <strong>Your Name</strong>. I create awesome things on the internet. This template is 100% free to use. No frameworks, no setup—just open and edit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Features</h2>
+      <p class="section-sub">A few reasons you'll like this template.</p>
+      <div class="features">
+        <div class="card feature">
+          <div class="icon">✓</div>
+          <h3>Responsive</h3>
+          <p>Looks great on phones, tablets, and desktops.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">⚡</div>
+          <h3>Fast</h3>
+          <p>Pure HTML & CSS—no heavy libraries.</p>
+        </div>
+        <div class="card feature">
+          <div class="icon">🛠️</div>
+          <h3>Easy to Edit</h3>
+          <p>All styles live in this file. Change colors, text, or layout quickly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <p class="section-sub">Swap these placeholders with your images or screenshots.</p>
+      <div class="gallery">
+        <div class="card">Image 1</div>
+        <div class="card">Image 2</div>
+        <div class="card">Image 3</div>
+        <div class="card">Image 4</div>
+        <div class="card">Image 5</div>
+        <div class="card">Image 6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">This basic form uses <code>mailto:</code> so you don't need a backend. You can integrate Google Forms or Formspree later.</p>
+      <div class="card" style="padding:18px">
+        <form action="mailto:your@email.com" method="post" enctype="text/plain">
+          <div class="row2">
+            <input name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+          <textarea name="message" placeholder="Your message..."></textarea>
+          <button class="cta" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container foot">
+      <div class="tiny">© <span id="year"></span> Your Name. All rights reserved.</div>
+      <div class="tiny">Made with ♥ by You.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
